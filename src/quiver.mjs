@@ -1,5 +1,5 @@
 import { delay } from "./dom.mjs";
-import { Colour, Encodable, Point, Position, mod } from "./ds.mjs";
+import { Colour, Encodable, Point, Position, mod, rad_to_deg } from "./ds.mjs";
 import { CONSTANTS } from "./arrow.mjs";
 import { Parser } from "./parser.mjs";
 import { Edge, Vertex } from "./ui.mjs";
@@ -1245,9 +1245,11 @@ QuiverExport.fletcher = new class extends QuiverExport {
                             ((Math.abs(edge.options.radius) - 1) * (150 - 130) / 4 + 130)}deg`);
                     args.push(`loop-angle: ${90 - edge.options.angle}deg`);
                 }
-                // If the edge is curved (but not a loop), add a bend.
+                // Match the initial tangent of the Bézier curve with fletcher's circular arc.
+                // This gives longer arrows a smaller bend for the same curve height.
                 else if (edge.options.curve !== 0) {
-                    args.push(`bend: ${-edge.options.curve * 90 / 5}deg`);
+                    const bend = -rad_to_deg(edge.arrow.curve().tangent(0));
+                    args.push(`bend: ${bend.toFixed(2)}deg`);
                 }
 
                 output += `\tedge(${cell_coords(edge.source)}, ${cell_coords(edge.target)}${
