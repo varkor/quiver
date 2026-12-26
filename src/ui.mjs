@@ -8473,11 +8473,19 @@ export class Edge extends Cell {
             }
             if (this.options.style.name === "arrow") {
                 const swap_sides = { top: "bottom", bottom: "top" };
+                // The `tail` and `head` objects may be shared with other edges and with the options
+                // in the panel, so we must replace them rather than modify them.
                 if (["hook", "coil"].includes(this.options.style.tail.name)) {
-                    this.options.style.tail.side = swap_sides[this.options.style.tail.side];
+                    this.options.style.tail = {
+                        ...this.options.style.tail,
+                        side: swap_sides[this.options.style.tail.side],
+                    };
                 }
                 if (this.options.style.head.name === "harpoon") {
-                    this.options.style.head.side = swap_sides[this.options.style.head.side];
+                    this.options.style.head = {
+                        ...this.options.style.head,
+                        side: swap_sides[this.options.style.head.side],
+                    };
                 }
             }
         }
