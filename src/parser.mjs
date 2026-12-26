@@ -997,7 +997,7 @@ export class Parser {
             if (this.eat("up")) {
                 edge.options.style.head.side = "top";
             } else if (this.eat("down")) {
-                edge.options.style.head.side = "down";
+                edge.options.style.head.side = "bottom";
             }
             return;
         }
