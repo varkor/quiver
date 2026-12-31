@@ -153,6 +153,12 @@
 	\arrow["\shortmid"{marking, pos=0.75}, between={0.5}{1}, from=1-1, to=1-2]
 \end{tikzcd}
 
+% Both rows of the matrix should fit above the arrow.
+\begin{tikzcd}
+	\bullet & \bullet
+	\arrow["{\begin{matrix} f \\ g \end{matrix}}", from=1-1, to=1-2]
+\end{tikzcd}
+
 %%% Invalid diagrams %%%
 
 % Incorrect start.
