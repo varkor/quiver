@@ -6110,10 +6110,9 @@ class Panel {
                 let height = 0;
                 switch (mode) {
                     case "katex":
-                        const katex_element = label.query_selector(".katex, .katex-error");
-                        [width, height] = [
-                            katex_element.element.offsetWidth, katex_element.element.offsetHeight
-                        ];
+                        // The inline KaTeX span only reports the font height, even for tall
+                        // expressions such as matrices. Measure the containing block instead.
+                        [width, height] = [label.element.offsetWidth, label.element.offsetHeight];
                         break;
                     case "typst":
                         const typst_svg = label.query_selector(".typst-doc");
